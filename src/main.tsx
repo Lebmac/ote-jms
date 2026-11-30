@@ -1,16 +1,30 @@
-import { StrictMode } from 'react'
+import { StrictMode, type ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
 import App from './App'
 import { AuthProvider } from './state/AuthContext'
 import './styles.css'
 
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <BrowserRouter>
-      <AuthProvider>
-        <App />
-      </AuthProvider>
-    </BrowserRouter>
-  </StrictMode>,
+const app = (
+  <BrowserRouter>
+    <AuthProvider>
+      <App />
+    </AuthProvider>
+  </BrowserRouter>
+)
+
+const root = createRoot(document.getElementById('root')!)
+
+function StrictModeWhenEnabled({ children }: { children: ReactNode }) {
+  const strictModeEnabled = !import.meta.env.DEV
+
+  return strictModeEnabled
+    ? <StrictMode>{children}</StrictMode>
+    : children
+}
+
+root.render(
+  <StrictModeWhenEnabled>
+    {app}
+  </StrictModeWhenEnabled>
 )
