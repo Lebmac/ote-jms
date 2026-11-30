@@ -6,7 +6,7 @@ import { AuthProvider } from './state/AuthContext'
 import './styles.css'
 
 const app = (
-  <BrowserRouter>
+  <BrowserRouter basename={import.meta.env.BASE_URL}>
     <AuthProvider>
       <App />
     </AuthProvider>
